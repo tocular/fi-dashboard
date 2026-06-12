@@ -38,6 +38,7 @@ small (label, id) lists, so adding or removing a tile is a one-line edit.
 
 import os
 from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 import streamlit as st
@@ -58,6 +59,11 @@ FETCH_DAYS = 420
 # Lookback selector -> number of trailing observations to show in sparklines.
 LOOKBACKS = {"1M": 21, "3M": 63, "6M": 126, "1Y": 252}
 DEFAULT_LOOKBACK = "3M"
+
+# Pin the "last fetched" clock to US Eastern (US bond-market timezone) so it
+# reads the same whether run locally or hosted on Streamlit Cloud (whose servers
+# run in UTC). zoneinfo handles the EST/EDT daylight-saving switch automatically.
+EASTERN = ZoneInfo("America/New_York")
 
 
 # --------------------------------------------------------------------------- #
@@ -115,8 +121,11 @@ def fetch_yahoo_history(ticker, start_iso):
 
 @st.cache_data(ttl=CACHE_TTL)
 def cache_stamp():
-    """Timestamp captured when the cache batch is (re)populated ≈ last fetch."""
-    return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    """US Eastern timestamp captured when the cache (re)populates ≈ last fetch.
+
+    The %Z renders the live abbreviation (EST or EDT) so the zone is explicit.
+    """
+    return datetime.now(EASTERN).strftime("%Y-%m-%d %H:%M:%S %Z")
 
 
 def compute_spread(series_a, series_b):
@@ -320,7 +329,7 @@ def main():
     fred_key = get_fred_key()
     start_iso = (date.today() - timedelta(days=FETCH_DAYS)).isoformat()
 
-    st.caption(f"Data last fetched: {cache_stamp()} (local) · lookback {lookback}")
+    st.caption(f"Data last fetched: {cache_stamp()} · lookback {lookback}")
 
     if not fred_key:
         st.warning(

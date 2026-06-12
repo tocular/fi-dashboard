@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Status
 
-Greenfield. The authoritative spec is `fi_dashboard_claude_code_prompt.md`. The implementation is a single `app.py` plus `requirements.txt` — build/extend from the spec, and read the spec before changing data wiring (it lists every series ID and ticker the dashboard depends on).
+Implemented and deployed. A single `app.py` plus `requirements.txt`, hosted on Streamlit Community Cloud. The series IDs and tickers the dashboard depends on are defined inline in each section function of `app.py`; `METRICS_GUIDE.md` explains what each one means.
 
 ## What this is
 

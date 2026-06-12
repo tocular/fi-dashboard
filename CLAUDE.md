@@ -4,13 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Status
 
-Implemented and deployed. A single `app.py` plus `requirements.txt`, hosted on Streamlit Community Cloud. The series IDs and tickers the dashboard depends on are defined inline in each section function of `app.py`; `METRICS_GUIDE.md` explains what each one means.
+Implemented and deployed. A single `app.py` plus `requirements.txt`, hosted on Streamlit Community Cloud. The series IDs and tickers the dashboard depends on are defined inline in each section function of `app.py`; `METRICS_GUIDE.pdf` explains what each one means.
 
 ## What this is
 
 A live fixed income markets dashboard (Streamlit, Python) for a fixed income generalist — rates, the curve, credit, volatility, funding, and cross-asset context at a glance.
 
-`METRICS_GUIDE.md` is a plain-English explainer of every metric and how to interpret it (written for non-specialists).
+`METRICS_GUIDE.pdf` is a plain-English explainer of every metric and how to interpret it (written for non-specialists).
 
 ## Commands
 

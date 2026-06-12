@@ -6,8 +6,8 @@ comes from two free sources: **FRED** (end-of-day rates, credit spreads,
 breakevens, funding) and **Yahoo Finance** (intraday MOVE/VIX, the dollar, oil,
 and credit-ETF price proxies).
 
-New to the metrics? See **[`METRICS_GUIDE.md`](METRICS_GUIDE.md)** (also compiled
-to PDF) for a plain-English explanation of every tile and how to read it.
+New to the metrics? See **[`METRICS_GUIDE.pdf`](METRICS_GUIDE.pdf)** for a
+plain-English explanation of every tile and how to read it.
 
 ## Sections
 
